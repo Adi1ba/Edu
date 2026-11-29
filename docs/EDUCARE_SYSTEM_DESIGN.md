@@ -364,7 +364,79 @@ The diagram shows the relationship between each role and the functions available
 
 ---
 
-# 4. UML Class Diagram
+# 4. Use Case Descriptions
+
+The following use cases describe the main interactions between users and the EduCare system.
+
+## UC-01: Register and Approve Account
+
+| Field | Description |
+|---|---|
+| Actors | Student, Admin |
+| Description | A new user registers, and the Admin reviews the account before access is approved. |
+| Precondition | User can access the signup page. |
+| Typical Course | 1. User enters name, email, and password. 2. System creates a Student account with Pending status. 3. Admin opens Accounts and reviews the account. 4. Admin approves/rejects the account and assigns a role if required. |
+| Alternative Course | Invalid details or account creation failure: system displays an error. |
+| Conclusion | Account status and role are saved. |
+
+## UC-02: Manage Student Profile
+
+| Field | Description |
+|---|---|
+| Actors | Admin |
+| Description | Admin maintains student identity and guardian information. |
+| Precondition | Admin is signed in. |
+| Typical Course | 1. Admin opens Students. 2. Admin adds or selects a student. 3. Admin enters or updates name, roll number, class level, section, academic year, and guardian details. 4. Admin may link a student login and assign a teacher. 5. System validates and saves the profile. |
+| Alternative Course | Missing or invalid information: system displays a validation message. |
+| Conclusion | Student profile is created or updated. |
+
+## UC-03: Record Attendance
+
+| Field | Description |
+|---|---|
+| Actors | Admin, Teacher |
+| Description | Staff records attendance for a student on a selected date. |
+| Precondition | Staff is signed in; Teacher must be assigned to the student. |
+| Typical Course | 1. Staff opens Attendance. 2. Selects student and date. 3. Chooses Present, Absent, Late, or Excused. 4. Adds remarks if needed. 5. System validates and saves the attendance record. |
+| Alternative Course | Teacher attempts to access an unassigned student: system denies the operation. |
+| Conclusion | Attendance record is stored. |
+
+## UC-04: Run Attendance Risk Scan
+
+| Field | Description |
+|---|---|
+| Actors | Admin, Advisor |
+| Description | System calculates attendance rates and stores risk assessment records. |
+| Precondition | Admin or Advisor is signed in and attendance data is available. |
+| Typical Course | 1. Staff opens Risk Assessment. 2. Selects Run Attendance Risk Scan. 3. System retrieves attendance and excludes Excused days. 4. System calculates the attendance rate and assigns a risk level. 5. System saves the assessment and refreshes the list. |
+| Alternative Course | No assessable attendance: system does not create an assessment for that student. |
+| Conclusion | Attendance-based risk assessments are available for staff review. |
+
+## UC-05: Manage Intervention
+
+| Field | Description |
+|---|---|
+| Actors | Admin, Advisor, assigned Teacher |
+| Description | Staff creates and tracks an intervention plan for a student. |
+| Precondition | Staff is signed in; Teacher must be assigned to the student. |
+| Typical Course | 1. Staff opens Interventions. 2. Selects a student and creates a plan with title, description, action plan, assignee, and dates. 3. System checks permissions and saves the intervention. 4. Staff updates status and outcome during follow-up. |
+| Alternative Course | Teacher attempts to delete an intervention or access an unassigned student: system denies the operation. |
+| Conclusion | Intervention plan and progress are stored. |
+
+## UC-06: View Reports and Export CSV
+
+| Field | Description |
+|---|---|
+| Actors | Admin, Teacher, Advisor |
+| Description | Staff reviews attendance, risk, and intervention summaries and exports report data. |
+| Precondition | Staff is signed in. |
+| Typical Course | 1. Staff opens Reports. 2. System retrieves role-permitted records. 3. System prepares summary information. 4. Staff reviews the report and selects Export CSV. |
+| Alternative Course | No records are available: system displays an empty state. |
+| Conclusion | Report is displayed or exported as a CSV file. |
+
+---
+
+# 5. UML Class Diagram
 
 The class diagram shows the main data entities and their relationships.
 
@@ -460,7 +532,7 @@ sequenceDiagram
 
 ---
 
-# 6. Deployment Diagram (UML)
+# 7. Deployment Diagram (UML)
 
 The deployment diagram shows the physical arrangement of the client device, Vercel frontend hosting, and Supabase cloud services.
 
@@ -491,11 +563,11 @@ flowchart TB
   App -->|"HTTPS: database requests"| API
 ```
 
-**Deployment components:** Client browser runs the EduCare frontend. Vercel serves the production build. Supabase provides authentication, API access, and PostgreSQL data storage.
+**Deployment components:**\n- **User Device:** Runs the web browser and EduCare interface.\n- **Vercel:** Hosts and serves the React/Vite production build.\n- **Supabase Auth:** Handles signup, login, and user sessions.\n- **Supabase API and PostgreSQL:** Provide data access and persistent storage.
 
 ---
 
-# 7. Main System Rules
+# 8. Main System Rules
 
 - Attendance rate = (Present + Late) / (Present + Absent + Late) × 100.
 - Excused attendance is excluded from the calculation.
